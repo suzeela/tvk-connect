@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TVK Connect - Sattur</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tvk-red: #A00000;
+    --tvk-red-dark: #7a0000;
+    --tvk-red-light: #c41a1a;
+    --tvk-yellow: #F5C518;
+    --tvk-gold: #d4a017;
+    --tvk-white: #ffffff;
+    --tvk-bg: #f7f1eb;
+    --tvk-gray: #f0ebe4;
+    --tvk-text: #1a1a1a;
+    --tvk-text-light: #666;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(160,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Mukta', 'Noto Sans Tamil', sans-serif;
+    background: #1a0000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px 0;
+  }
+
+  .phone {
+    width: 390px;
+    min-height: 844px;
+    background: var(--tvk-bg);
+    border-radius: 44px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 12px #111;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    background: var(--tvk-red-dark);
+    padding: 12px 24px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* SCREENS */
+  .screen { display: none; flex: 1; flex-direction: column; overflow-y: auto; }
+  .screen.active { display: flex; }
+
+  /* ===== HOME SCREEN ===== */
+  .home-header {
+    background: linear-gradient(160deg, var(--tvk-red-dark) 0%, var(--tvk-red) 60%, #c41a1a 100%);
+    padding: 20px 20px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(245,197,24,0.08);
+    border-radius: 50%;
+  }
+
+  .home-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .logo-area { display: flex; align-items: center; gap: 10px; }
+
+  .logo-badge {
+    width: 44px; height: 44px;
+    background: var(--tvk-yellow);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .logo-text { color: white; }
+  .logo-text .app-name { font-size: 18px; font-weight: 800; line-height: 1; }
+  .logo-text .app-sub { font-size: 11px; opacity: 0.8; }
+
+  .notif-btn {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 12px;
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .notif-dot {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 8px; height: 8px;
+    background: var(--tvk-yellow);
+    border-radius: 50%;
+    border: 2px solid var(--tvk-red);
+  }
+
+  .greeting-area { color: white; }
+  .greeting-area .hello { font-size: 13px; opacity: 0.8; }
+  .greeting-area .area { font-size: 22px; font-weight: 800; line-height: 1.1; }
+  .greeting-area .area span { color: var(--tvk-yellow); }
+
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .stat-chip {
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 6px 14px;
+    color: white;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(4px);
+  }
+
+  .stat-chip .num { font-weight: 800; font-size: 14px; color: var(--tvk-yellow); }
+
+  /* WAVE DIVIDER */
+  .wave {
+    margin-top: -2px;
+    line-height: 0;
+  }
+
+  /* CONTENT */
+  .home-content {
+    padding: 0 16px 100px;
+    flex: 1;
+  }
+
+  /* EMERGENCY BANNER */
+  .emergency-banner {
+    background: linear-gradient(135deg, #7a0000, var(--tvk-red));
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  .sos-btn {
+    width: 48px; height: 48px;
+    background: var(--tvk-yellow);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,197,24,0.5); }
+    50% { box-shadow: 0 0 0 8px rgba(245,197,24,0); }
+  }
+
+  .emergency-text { color: white; }
+  .emergency-text .etitle { font-size: 15px; font-weight: 700; }
+  .emergency-text .esub { font-size: 12px; opacity: 0.8; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--tvk-text);
+    margin: 20px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--tvk-red), transparent);
+    border-radius: 2px;
+  }
+
+  /* QUICK ACTIONS */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .quick-item {
+    background: white;
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+  }
+
+  .quick-item:active { transform: scale(0.95); }
+
+  .quick-item.highlight { border-color: var(--tvk-yellow); background: #fffbf0; }
+
+  .quick-icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .quick-label {
+    font-size: 10px;
+    color: var(--tvk-text);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  /* ISSUE CARD */
+  .issue-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .issue-img {
+    width: 60px; height: 60px;
+    border-radius: 12px;
+    background: var(--tvk-gray);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+
+  .issue-info { flex: 1; }
+  .issue-title { font-size: 14px; font-weight: 700; color: var(--tvk-text); margin-bottom: 4px; }
+  .issue-loc { font-size: 12px; color: var(--tvk-text-light); margin-bottom: 8px; }
+
+  .issue-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .status-pending { background: #fff3cd; color: #856404; }
+  .status-progress { background: #d1ecf1; color: #0c5460; }
+  .status-done { background: #d4edda; color: #155724; }
+
+  /* ACHIEVEMENT CARD */
+  .achievement-card {
+    background: linear-gradient(135deg, var(--tvk-red-dark), var(--tvk-red));
+    border-radius: var(--radius);
+    padding: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .achievement-card::before {
+    content: '🏆';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 48px;
+    opacity: 0.2;
+  }
+
+  .ach-num { font-size: 36px; font-weight: 800; color: var(--tvk-yellow); }
+  .ach-label { font-size: 14px; opacity: 0.9; }
+  .ach-sub { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+
+  /* ===== GRIEVANCE SCREEN ===== */
+  .screen-header {
+    background: linear-gradient(135deg, var(--tvk-red-dark), var(--tvk-red));
+    padding: 20px;
+    color: white;
+  }
+
+  .back-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .back-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .screen-title { font-size: 20px; font-weight: 800; }
+  .screen-sub { font-size: 13px; opacity: 0.8; margin-top: 2px; }
+
+  .grievance-content { padding: 16px; padding-bottom: 100px; }
+
+  .category-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+    scrollbar-width: none;
+  }
+
+  .cat-chip {
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .cat-chip.active { background: var(--tvk-red); color: white; }
+  .cat-chip:not(.active) { background: white; color: var(--tvk-text-light); border-color: #e0e0e0; }
+
+  .upload-zone {
+    border: 2px dashed #ccc;
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 16px;
+    background: white;
+    cursor: pointer;
+  }
+
+  .upload-zone .upload-icon { font-size: 36px; margin-bottom: 8px; }
+  .upload-zone p { font-size: 13px; color: var(--tvk-text-light); }
+  .upload-zone strong { color: var(--tvk-red); }
+
+  .form-group { margin-bottom: 14px; }
+
+  .form-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tvk-text);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: white;
+  }
+
+  .form-input:focus { border-color: var(--tvk-red); }
+
+  textarea.form-input { resize: none; height: 80px; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--tvk-red-dark), var(--tvk-red));
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== SAFETY SCREEN ===== */
+  .safety-map-placeholder {
+    background: linear-gradient(135deg, #1a3a2a, #2d5a3d);
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .safety-map-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E") repeat;
+    opacity: 0.5;
+  }
+
+  .map-icon { font-size: 40px; margin-bottom: 8px; }
+  .map-text { font-size: 14px; opacity: 0.9; }
+
+  .safety-content { padding: 16px; padding-bottom: 100px; }
+
+  .safety-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    cursor: pointer;
+  }
+
+  .safety-icon-wrap {
+    width: 52px; height: 52px;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .bg-red { background: #ffe4e4; }
+  .bg-yellow { background: #fff9e0; }
+  .bg-blue { background: #e0f0ff; }
+  .bg-green { background: #e0ffe8; }
+
+  .safety-info { flex: 1; }
+  .safety-title { font-size: 15px; font-weight: 700; color: var(--tvk-text); }
+  .safety-desc { font-size: 12px; color: var(--tvk-text-light); margin-top: 2px; }
+  .chevron { color: #ccc; font-size: 18px; }
+
+  /* ===== UPDATES SCREEN ===== */
+  .updates-content { padding: 16px; padding-bottom: 100px; }
+
+  .update-post {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .post-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--tvk-red), var(--tvk-yellow));
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .post-meta { flex: 1; }
+  .post-name { font-size: 14px; font-weight: 700; color: var(--tvk-text); }
+  .post-time { font-size: 11px; color: var(--tvk-text-light); }
+
+  .post-tag {
+    background: #fff3cd;
+    color: #856404;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .post-img {
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(135deg, var(--tvk-red-dark) 0%, var(--tvk-red) 50%, #d4380d 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+  }
+
+  .post-body { padding: 12px 14px; }
+  .post-text { font-size: 14px; color: var(--tvk-text); line-height: 1.5; }
+
+  .post-actions {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .post-action-btn {
+    flex: 1;
+    padding: 10px;
+    background: none;
+    border: none;
+    font-size: 12px;
+    color: var(--tvk-text-light);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: inherit;
+  }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    display: flex;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+    border-top: 1px solid #f0f0f0;
+    z-index: 100;
+  }
+
+  .nav-item {
+    flex: 1;
+    padding: 10px 4px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+    position: relative;
+  }
+
+  .nav-icon { font-size: 22px; }
+  .nav-label { font-size: 10px; font-weight: 600; color: #999; }
+
+  .nav-item.active .nav-label { color: var(--tvk-red); }
+
+  .nav-indicator {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: var(--tvk-red);
+    border-radius: 0 0 4px 4px;
+    transition: width 0.3s;
+  }
+
+  .nav-item.active .nav-indicator { width: 32px; }
+
+  /* SCHEME SCREEN */
+  .schemes-content { padding: 16px; padding-bottom: 100px; }
+
+  .scheme-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--tvk-red);
+  }
+
+  .scheme-tag {
+    display: inline-block;
+    background: #ffe4e4;
+    color: var(--tvk-red);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  .scheme-title { font-size: 15px; font-weight: 700; color: var(--tvk-text); margin-bottom: 4px; }
+  .scheme-desc { font-size: 13px; color: var(--tvk-text-light); line-height: 1.4; }
+
+  .scheme-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 16px;
+    background: var(--tvk-red);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+  }
+
+  /* FLOATING REPORT BTN */
+  .fab {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--tvk-red-dark), var(--tvk-red));
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 8px 20px rgba(160,0,0,0.4);
+    cursor: pointer;
+    z-index: 99;
+    border: none;
+    display: none;
+  }
+
+  /* ANIMATIONS */
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .screen.active { animation: slideUp 0.3s ease; }
+
+  /* Tamil font support */
+  .ta { font-family: 'Noto Sans Tamil', sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span>9:17</span>
+    <span>TVK Connect</span>
+    <span>5G 72%</span>
+  </div>
+
+  <!-- ===== HOME SCREEN ===== -->
+  <div class="screen active" id="screen-home">
+    <div class="home-header">
+      <div class="header-top">
+        <div class="logo-area">
+          <div class="logo-badge">🐘</div>
+          <div class="logo-text">
+            <div class="app-name">TVK Connect</div>
+            <div class="app-sub">Sattur Constituency</div>
+          </div>
+        </div>
+        <button class="notif-btn">🔔<span class="notif-dot"></span></button>
+      </div>
+      <div class="greeting-area">
+        <div class="hello">வணக்கம், Santhosh 👋</div>
+        <div class="area">சாத்தூர் <span>தொகுதி</span><br>உங்கள் குரல் நாங்கள் கேட்கிறோம்</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-chip">🛠️ <span class="num">47</span> Problems Solved</div>
+        <div class="stat-chip">👥 <span class="num">2.3k</span> Members</div>
+      </div>
+    </div>
+
+    <div class="home-content">
+
+      <!-- EMERGENCY -->
+      <div class="emergency-banner" onclick="switchScreen('safety')">
+        <div class="sos-btn">🆘</div>
+        <div class="emergency-text">
+          <div class="etitle">Girl Safety - Emergency</div>
+          <div class="esub">உடனடி உதவிக்கு இங்கே அழுத்துங்கள்</div>
+        </div>
+        <span style="color:rgba(255,255,255,0.6); margin-left:auto;">›</span>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="section-title">Quick Actions</div>
+      <div class="quick-grid">
+        <div class="quick-item highlight" onclick="switchScreen('grievance')">
+          <span class="quick-icon">📋</span>
+          <span class="quick-label">Report Issue</span>
+        </div>
+        <div class="quick-item" onclick="switchScreen('safety')">
+          <span class="quick-icon">🛡️</span>
+          <span class="quick-label">Safety Map</span>
+        </div>
+        <div class="quick-item" onclick="switchScreen('schemes')">
+          <span class="quick-icon">📜</span>
+          <span class="quick-label">Schemes</span>
+        </div>
+        <div class="quick-item" onclick="switchScreen('updates')">
+          <span class="quick-icon">📣</span>
+          <span class="quick-label">TVK News</span>
+        </div>
+      </div>
+
+      <!-- ACHIEVEMENT -->
+      <div class="section-title">இந்த மாதம் சாதனைகள்</div>
+      <div class="achievement-card">
+        <div class="ach-num">47</div>
+        <div class="ach-label">Problems Resolved in Sattur</div>
+        <div class="ach-sub">🚧 Roads: 12 &nbsp; 💧 Water: 18 &nbsp; 💡 Lights: 17</div>
+      </div>
+
+      <!-- RECENT ISSUES -->
+      <div class="section-title">Recent Reports</div>
+
+      <div class="issue-card">
+        <div class="issue-img">🚧</div>
+        <div class="issue-info">
+          <div class="issue-title">Pothole on Main Bazaar Road</div>
+          <div class="issue-loc">📍 Gandhi Nagar, Sattur</div>
+          <span class="issue-status status-done">✅ Resolved</span>
+        </div>
+      </div>
+
+      <div class="issue-card">
+        <div class="issue-img">💧</div>
+        <div class="issue-info">
+          <div class="issue-title">Water supply disrupted</div>
+          <div class="issue-loc">📍 Nehru Street, Sattur</div>
+          <span class="issue-status status-progress">🔄 In Progress</span>
+        </div>
+      </div>
+
+      <div class="issue-card">
+        <div class="issue-img">💡</div>
+        <div class="issue-info">
+          <div class="issue-title">Street light not working</div>
+          <div class="issue-loc">📍 Anna Nagar, Sattur</div>
+          <span class="issue-status status-pending">⏳ Pending</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== GRIEVANCE SCREEN ===== -->
+  <div class="screen" id="screen-grievance">
+    <div class="screen-header">
+      <div class="back-row">
+        <button class="back-btn" onclick="switchScreen('home')">←</button>
+        <div>
+          <div class="screen-title">புகார் பதிவு</div>
+          <div class="screen-sub">Report your area problem</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grievance-content">
+      <div class="category-chips">
+        <div class="cat-chip active">🚧 Roads</div>
+        <div class="cat-chip">💧 Water</div>
+        <div class="cat-chip">💡 Electricity</div>
+        <div class="cat-chip">🏥 Health</div>
+        <div class="cat-chip">🎓 Education</div>
+        <div class="cat-chip">🌿 Environment</div>
+      </div>
+
+      <div class="upload-zone">
+        <div class="upload-icon">📸</div>
+        <p>Tap to take <strong>photo</strong> of the issue<br><small>GPS location auto-added</small></p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">📍 Location</label>
+        <input class="form-input" type="text" placeholder="Gandhi Nagar, Sattur" value="Gandhi Nagar, Sattur">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">📝 Describe the problem</label>
+        <textarea class="form-input" placeholder="சிக்கலை விவரியுங்கள்..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">📞 Your Phone Number</label>
+        <input class="form-input" type="tel" placeholder="+91 98765 43210">
+      </div>
+
+      <button class="submit-btn">🚀 Submit to TVK Coordinator</button>
+
+      <div style="text-align:center; margin-top:12px; font-size:12px; color:#999;">
+        உங்கள் புகார் 24 மணி நேரத்தில் respond ஆகும்
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SAFETY SCREEN ===== -->
+  <div class="screen" id="screen-safety">
+    <div class="safety-map-placeholder">
+      <div class="map-icon">🗺️</div>
+      <div class="map-text">Sattur Safe Route Map</div>
+      <small style="opacity:0.7; font-size:12px; margin-top:4px;">Real-time safety zones</small>
+    </div>
+
+    <div class="safety-content">
+      <div class="back-row" style="padding: 0; margin-bottom: 16px;">
+        <button class="back-btn" style="background: #f0ebe4; color: #333;" onclick="switchScreen('home')">←</button>
+        <div class="section-title" style="margin: 0; flex: 1;">பெண் பாதுகாப்பு</div>
+      </div>
+
+      <!-- BIG SOS -->
+      <div style="background: linear-gradient(135deg, #7a0000, #A00000); border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 16px;">
+        <div style="font-size: 48px; margin-bottom: 8px;">🆘</div>
+        <div style="color: white; font-size: 18px; font-weight: 800; margin-bottom: 4px;">Emergency SOS</div>
+        <div style="color: rgba(255,255,255,0.8); font-size: 13px; margin-bottom: 14px;">TVK Women Wing + Police alert</div>
+        <button style="background: var(--tvk-yellow); color: #333; border: none; padding: 14px 40px; border-radius: 50px; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit;">SEND SOS NOW</button>
+      </div>
+
+      <div class="safety-card">
+        <div class="safety-icon-wrap bg-yellow">🗺️</div>
+        <div class="safety-info">
+          <div class="safety-title">Safe Route Finder</div>
+          <div class="safety-desc">Sattur-ல பாதுகாப்பான வழிகள்</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+
+      <div class="safety-card">
+        <div class="safety-icon-wrap bg-blue">📞</div>
+        <div class="safety-info">
+          <div class="safety-title">Quick Contacts</div>
+          <div class="safety-desc">TVK women wing, Police, Helpline</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+
+      <div class="safety-card">
+        <div class="safety-icon-wrap bg-green">👥</div>
+        <div class="safety-info">
+          <div class="safety-title">Trusted Circle</div>
+          <div class="safety-desc">Share live location with family</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+
+      <div class="safety-card">
+        <div class="safety-icon-wrap bg-red">⚠️</div>
+        <div class="safety-info">
+          <div class="safety-title">Report Incident</div>
+          <div class="safety-desc">Anonymous incident reporting</div>
+        </div>
+        <span class="chevron">›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== UPDATES SCREEN ===== -->
+  <div class="screen" id="screen-updates">
+    <div class="screen-header">
+      <div class="back-row">
+        <button class="back-btn" onclick="switchScreen('home')">←</button>
+        <div>
+          <div class="screen-title">TVK Updates</div>
+          <div class="screen-sub">Sattur & Tamil Nadu news</div>
+        </div>
+      </div>
+    </div>
+    <div class="updates-content">
+
+      <div class="update-post">
+        <div class="post-header">
+          <div class="post-avatar">T</div>
+          <div class="post-meta">
+            <div class="post-name">TVK Sattur</div>
+            <div class="post-time">2 hours ago</div>
+          </div>
+          <span class="post-tag">ACHIEVEMENT</span>
+        </div>
+        <div class="post-img">🏆</div>
+        <div class="post-body">
+          <div class="post-text">சாத்தூரில் 47 சாலை பிரச்சனைகள் தீர்க்கப்பட்டன! TVK coordinators ஒவ்வொரு பகுதியிலும் கடுமையாக உழைத்து இதை சாத்தியப்படுத்தினர். மக்களின் நம்பிக்கையே நமது வலிமை. 💪</div>
+        </div>
+        <div class="post-actions">
+          <button class="post-action-btn">👍 Like (234)</button>
+          <button class="post-action-btn">💬 Comment</button>
+          <button class="post-action-btn">📤 Share</button>
+        </div>
+      </div>
+
+      <div class="update-post">
+        <div class="post-header">
+          <div class="post-avatar" style="background: linear-gradient(135deg, #d4a017, #f5c518); color: #333;">V</div>
+          <div class="post-meta">
+            <div class="post-name">Thalaivar Vijay</div>
+            <div class="post-time">Yesterday</div>
+          </div>
+          <span class="post-tag" style="background:#e0f0ff; color:#0c5460;">OFFICIAL</span>
+        </div>
+        <div class="post-body">
+          <div class="post-text">தமிழக மக்களுக்கு நான் கொடுத்த வாக்குறுதி மாறாது. மக்களுக்காக, மக்களோடு, மக்களாக நாம் தொடர்வோம். TVK எப்போதும் உங்களோடு! 🐘</div>
+        </div>
+        <div class="post-actions">
+          <button class="post-action-btn">👍 Like (4.2k)</button>
+          <button class="post-action-btn">💬 Comment</button>
+          <button class="post-action-btn">📤 Share</button>
+        </div>
+      </div>
+
+      <div class="update-post">
+        <div class="post-header">
+          <div class="post-avatar">S</div>
+          <div class="post-meta">
+            <div class="post-name">Sattur Coordinator</div>
+            <div class="post-time">2 days ago</div>
+          </div>
+          <span class="post-tag" style="background:#d4edda; color:#155724;">EVENT</span>
+        </div>
+        <div class="post-body">
+          <div class="post-text">May 15 - சாத்தூர் பொதுக்கூட்டம். நேரம்: காலை 10 மணி. இடம்: Town Hall. எல்லாரும் வாங்க! 📣</div>
+        </div>
+        <div class="post-actions">
+          <button class="post-action-btn">📅 Attend</button>
+          <button class="post-action-btn">💬 Comment</button>
+          <button class="post-action-btn">📤 Share</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SCHEMES SCREEN ===== -->
+  <div class="screen" id="screen-schemes">
+    <div class="screen-header">
+      <div class="back-row">
+        <button class="back-btn" onclick="switchScreen('home')">←</button>
+        <div>
+          <div class="screen-title">அரசு திட்டங்கள்</div>
+          <div class="screen-sub">Government schemes for you</div>
+        </div>
+      </div>
+    </div>
+    <div class="schemes-content">
+
+      <input class="form-input" placeholder="🔍 Search schemes..." style="margin-bottom:16px;">
+
+      <div class="scheme-card">
+        <div class="scheme-tag">👩 Women</div>
+        <div class="scheme-title">Kalaignar Magalir Urimai Thogai</div>
+        <div class="scheme-desc">18+ பெண்களுக்கு மாதம் ₹1,000 நேரடி வங்கி வாயிலாக. விண்ணப்பிக்கும் முறை அறிய உதவி பெறுங்கள்.</div>
+        <button class="scheme-btn">How to Apply →</button>
+      </div>
+
+      <div class="scheme-card" style="border-color: var(--tvk-yellow);">
+        <div class="scheme-tag" style="background:#fff9e0; color:#856404;">🎓 Education</div>
+        <div class="scheme-title">Pudhumai Penn Scholarship</div>
+        <div class="scheme-desc">Government school பெண் மாணவர்களுக்கு ₹1,000/month கல்லூரி படிப்பிற்கு.</div>
+        <button class="scheme-btn">Check Eligibility →</button>
+      </div>
+
+      <div class="scheme-card" style="border-color: #0c5460;">
+        <div class="scheme-tag" style="background:#d1ecf1; color:#0c5460;">🏥 Health</div>
+        <div class="scheme-title">Chief Minister's Comprehensive Health Insurance</div>
+        <div class="scheme-desc">குடும்பத்திற்கு ₹5 லட்சம் வரை சுகாதார காப்பீடு. 1,064+ சிகிச்சைகள் உட்பட.</div>
+        <button class="scheme-btn">Apply Now →</button>
+      </div>
+
+      <div class="scheme-card" style="border-color: #155724;">
+        <div class="scheme-tag" style="background:#d4edda; color:#155724;">🌾 Farmer</div>
+        <div class="scheme-title">PM Kisan Samman Nidhi</div>
+        <div class="scheme-desc">விவசாயிகளுக்கு ஆண்டு ₹6,000 நேரடி வங்கியில். Status check பண்ணுங்கள்.</div>
+        <button class="scheme-btn">Check Status →</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="switchScreen('home')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-item" id="nav-grievance" onclick="switchScreen('grievance')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Report</span>
+    </button>
+    <button class="nav-item" id="nav-safety" onclick="switchScreen('safety')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">🛡️</span>
+      <span class="nav-label">Safety</span>
+    </button>
+    <button class="nav-item" id="nav-updates" onclick="switchScreen('updates')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">📣</span>
+      <span class="nav-label">Updates</span>
+    </button>
+    <button class="nav-item" id="nav-schemes" onclick="switchScreen('schemes')">
+      <div class="nav-indicator"></div>
+      <span class="nav-icon">📜</span>
+      <span class="nav-label">Schemes</span>
+    </button>
+  </div>
+</div>
+
+<script>
+function switchScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  const navEl = document.getElementById('nav-' + name);
+  if (navEl) navEl.classList.add('active');
+}
+
+// Category chip toggle
+document.querySelectorAll('.cat-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
